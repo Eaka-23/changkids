@@ -1,0 +1,6 @@
+{
+  "name": "ChangKid. — ช่างคิด",
+  "description": "จากเรฟที่ชอบ สู่โชว์ที่ใช่ · AI-Powered Creative Workspace สำหรับค้นหา รวบรวม แลกเปลี่ยน วิเคราะห์ และพัฒนา Reference ไปสู่ผลงานสร้างสรรค์การแสดง",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "CreativeProfile": {
+      "title": "CreativeProfile",
+      "description": "User Creative DNA profile with basic info, preferences, performance skills, consent flags, and AI-synthesized DNA report.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "stageName": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "enum": ["อาจารย์", "นักเรียน / นักศึกษา", "Choreographer", "Creative Show", "Creative Producer", "Show Director", "Artist / Performer"] },
+        "studioName": { "type": "string", "maxLength": 100 },
+        "educationOrCareer": { "type": "string", "maxLength": 160 },
+        "favoriteGenres": { "type": "string", "maxLength": 240 },
+        "idolArtists": { "type": "string", "maxLength": 240 },
+        "threeWords": { "type": "string", "maxLength": 120 },
+        "creativeStyle": { "type": "string", "maxLength": 400 },
+        "skills": { "type": "array" },
+        "strengths": { "type": "array" },
+        "dreamShow": { "type": "string", "maxLength": 400 },
+        "consentAiAnalysis": { "type": "boolean" },
+        "consentCommunity": { "type": "boolean" },
+        "dnaReport": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "displayName", "stageName", "role", "studioName",
+        "educationOrCareer", "favoriteGenres", "idolArtists", "threeWords",
+        "creativeStyle", "skills", "strengths", "dreamShow",
+        "consentAiAnalysis", "consentCommunity", "dnaReport",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "ReferenceItem": {
+      "title": "ReferenceItem",
+      "description": "Personal or community creative show reference with source attribution, collection folder, and AI Insight breakdown.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorRole": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 80 },
+        "platform": { "type": "string", "maxLength": 60 },
+        "sourceUrl": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "folder": { "type": "string", "maxLength": 80 },
+        "moodNotes": { "type": "string", "maxLength": 1500 },
+        "tags": { "type": "array" },
+        "visibility": { "type": "string", "enum": ["private", "team", "public"] },
+        "likesCount": { "type": "integer" },
+        "aiAnalysis": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerId", "authorName", "authorRole", "title", "category",
+        "platform", "sourceUrl", "imageUrl", "folder", "moodNotes", "tags",
+        "visibility", "likesCount", "aiAnalysis", "createdAt", "updatedAt"
+      ]
+    },
+    "ShowProject": {
+      "title": "ShowProject",
+      "description": "Multi-agent Creative Show development project with Brief, DNA, Reference Board, Transformation Big Ideas, Show Concept Book, Production Plan, and Human Approval Gates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "ownerRole": { "type": "string", "maxLength": 60 },
+        "reviewerEmail": { "type": "string", "maxLength": 160 },
+        "visibility": { "type": "string", "enum": ["private", "team", "public"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "currentStage": { "type": "integer" },
+        "approvalStatus": { "type": "string", "enum": ["draft", "in_review", "revision_requested", "approved"] },
+        "approvalNotes": { "type": "string", "maxLength": 1500 },
+        "approvedBy": { "type": "string", "maxLength": 120 },
+        "humanGates": { "type": "object" },
+        "projectMeta": { "type": "object" },
+        "briefData": { "type": "object" },
+        "referenceStage": { "type": "object" },
+        "bigIdeaStage": { "type": "object" },
+        "developmentStage": { "type": "object" },
+        "showDesignStage": { "type": "object" },
+        "productionPlan": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerId", "ownerName", "ownerRole", "reviewerEmail", "visibility",
+        "title", "currentStage", "approvalStatus", "approvalNotes", "approvedBy",
+        "humanGates", "projectMeta", "briefData", "referenceStage", "bigIdeaStage",
+        "developmentStage", "showDesignStage", "productionPlan",
+        "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/CreativeProfile" },
+      "description": "Private Creative DNA profile for each authenticated user."
+    },
+    "/references/{refId}": {
+      "schema": { "$ref": "#/entities/ReferenceItem" },
+      "description": "Personal Collection and Community Reference Exchange items."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ShowProject" },
+      "description": "Multi-agent Creative Show development projects with Human Approval Gates."
+    }
+  }
+}
